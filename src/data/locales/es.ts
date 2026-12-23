@@ -11,12 +11,12 @@ export const esContent: PortfolioContent = {
   identity: {
     fullName: "Emmanuel Seguro Urrego",
     brandName: "Emmanuel Seguro",
-    location: "Medellín, Antioquia",
+    location: "Medellín, Antioquia, Colombia",
     email: "emmanuel.segurou@gmail.com",
     photoSrc: "/images/emmanuel-seguro.jpg",
     photoAlt: "Retrato de Emmanuel Seguro Urrego",
-    linkedinUrl: "https://www.linkedin.com/in/emmanuel-seguro",
-    linkedinDisplay: "linkedin.com/in/emmanuel-seguro",
+    linkedinUrl: "https://www.linkedin.com/in/emmanuel-seguro-urrego",
+    linkedinDisplay: "linkedin.com/in/emmanuel-seguro-urrego",
     githubUrl: "https://github.com/emmanuelsegurou",
     githubDisplay: "github.com/emmanuelsegurou",
   },
@@ -300,9 +300,9 @@ export const esContent: PortfolioContent = {
         {
           id: "power-apps-prod",
           title: "Aplicaciones internas en uso real con Power Apps",
-          metric: "2 aplicaciones en producción",
+          metric: "Asambleas en producción · Conferencias en QA",
           summary:
-            "Diseñé y entregué las aplicaciones de Asambleas Estudiantiles y Conferencias de Posgrado en Power Apps y SharePoint Online, reemplazando formularios sueltos y hojas de Excel manuales.",
+            "Diseñé aplicaciones internas en Power Apps y SharePoint Online reemplazando formularios sueltos y hojas de Excel manuales: llevé a producción Asambleas Estudiantiles (con soporte en jornada real) y desplegué y validé en QA Conferencias de Posgrado junto a usuarios reales.",
           details:
             "Cada perfil ve únicamente las pantallas y acciones que le corresponden. Acompañé el lanzamiento y el soporte en jornadas reales, y también aporté en Evaluaciones Formativas y el prototipo de Capacitaciones de Tecnología.",
           lenses: ["general", "power-platform", "fullstack"],
@@ -622,7 +622,7 @@ export const esContent: PortfolioContent = {
               "Reemplazar ciclos lentos uno por uno con envío por lotes en Power Automate y formato automático mediante Office Scripts.",
             safeguard:
               "Cifras contrastadas con archivos de control, depurando de 6.118 a 6.064 registros reales.",
-            technologies: ["Power Automate", "Office Scripts", "Power BI"],
+            technologies: ["Power Automate", "Office Scripts", "Validación DAX"],
           },
           {
             id: "pa-qa",
@@ -710,7 +710,7 @@ export const esContent: PortfolioContent = {
               "Validar siempre con números concretos en lugar de asumir que la migración o el reporte quedaron bien.",
             safeguard:
               "Consolidación revisada de más de 19.000 registros y reportes depurados de 6.118 a 6.064 registros reales.",
-            technologies: ["Python", "Power BI", "Listas de verificación"],
+            technologies: ["Python", "Validación DAX", "Listas de verificación"],
           },
         ],
       },
@@ -912,7 +912,7 @@ export const esContent: PortfolioContent = {
         links: [
           {
             label: "Ver código en GitHub",
-            href: "https://github.com/crisstiank1/DocuCloud-app",
+            href: "https://github.com/emmanuelsegurou/DocuCloud-app",
             kind: "repo",
           },
         ],
@@ -1087,7 +1087,7 @@ export const esContent: PortfolioContent = {
           "Power Fx y Office Scripts para Excel",
           "Organización entre pruebas y producción",
           "Power Platform CLI y PowerShell",
-          "Revisión de reportes y cifras en Power BI",
+          "Revisión y validación de reportes (DAX)",
         ],
       },
       {
@@ -1100,7 +1100,7 @@ export const esContent: PortfolioContent = {
           "Pruebas automáticas con Pytest y Vitest",
           "Revisión de servicios con Postman",
           "Azure DevOps (repositorios, tareas y entregas)",
-          "Git, GitHub y GitHub Actions",
+          "Git y GitHub",
           "Docker y Docker Compose",
           "Publicación en Vercel, Render, GitHub Pages y AWS S3",
         ],
@@ -1129,7 +1129,7 @@ export const esContent: PortfolioContent = {
       title: "Tecnólogo en Análisis y Desarrollo de Software",
       institution:
         "Servicio Nacional de Aprendizaje (SENA, Centro de Tecnología de la Manufactura Avanzada, Medellín)",
-      period: "Graduación en 2026",
+      period: "2024 – 2026",
       details:
         "3.984 horas en total (2.208 horas técnicas, 864 horas de práctica en la Universidad EAFIT, 384 horas de inglés y 144 horas en Control y Aseguramiento de Calidad). Promedio general de 4.5.",
     },
