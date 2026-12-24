@@ -73,6 +73,13 @@ export interface ProjectLink {
   kind: "demo" | "repo";
 }
 
+export interface ProjectGalleryItem {
+  src: string;
+  alt: string;
+  label: string;
+  caption: string;
+}
+
 export interface ProjectItem {
   id: string;
   name: string;
@@ -84,6 +91,7 @@ export interface ProjectItem {
   imageAlt: string;
   imageKindLabel: string;
   imagePosition?: "top" | "center";
+  gallery?: ProjectGalleryItem[];
   cardSummary: string;
   highlightMetric: string;
   summary: string;

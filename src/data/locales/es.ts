@@ -769,12 +769,17 @@ export const esContent: PortfolioContent = {
         result:
           "Aplicación publicada y funcionando en vivo para organizar sesiones diarias de enfoque sin registros ni servidores externos.",
         privacyOrAccessNote:
-          "Puedes probarla ahora mismo en vivo. El código fuente se mantiene privado.",
+          "Aplicación publicada en vivo en GitHub Pages con código fuente y especificaciones públicas en GitHub.",
         links: [
           {
             label: "Abrir aplicación en vivo",
             href: "https://emmanuelsegurou.github.io/pomodoro-kanban/",
             kind: "demo",
+          },
+          {
+            label: "Ver código en GitHub",
+            href: "https://github.com/emmanuelsegurou/pomodoro-kanban",
+            kind: "repo",
           },
         ],
         lenses: ["general", "fullstack", "qa", "backend", "power-platform"],
@@ -785,11 +790,48 @@ export const esContent: PortfolioContent = {
         role: "Coordinador del equipo y líder del servidor y datos",
         period: "Noviembre a diciembre de 2026",
         category: "Plataforma web para clínica odontológica",
-        imageSrc: "/projects/blissens-flow.png",
+        imageSrc: "/projects/blissens/01-hoy-toca-contactar.jpg",
         imageAlt:
-          "Captura real de la pantalla de inicio de sesión de Blissens Flow",
-        imageKindLabel: "Aplicación en vivo",
-        imagePosition: "center",
+          "Captura con datos sintéticos de la vista Hoy toca contactar en Blissens Flow",
+        imageKindLabel: "Interfaz con datos sintéticos",
+        imagePosition: "top",
+        gallery: [
+          {
+            src: "/projects/blissens/01-hoy-toca-contactar.jpg",
+            alt: "Vista Hoy toca contactar de Blissens Flow con datos sintéticos",
+            label: "Hoy toca contactar",
+            caption:
+              "Cola diaria priorizada con regla 3-7-15, semáforo de urgencia, VIP y riesgo alto",
+          },
+          {
+            src: "/projects/blissens/02-indicadores.jpg",
+            alt: "Vista Indicadores de Blissens Flow con datos sintéticos",
+            label: "Indicadores",
+            caption:
+              "Panel de KPIs: dinero por recuperar, tasa de recuperación, citas incumplidas y ocupación",
+          },
+          {
+            src: "/projects/blissens/03-pacientes.jpg",
+            alt: "Vista Pacientes de Blissens Flow con datos sintéticos",
+            label: "Pacientes",
+            caption:
+              "Listado y seguimiento de expedientes por estado 3-7-15, filtros y valor estimado",
+          },
+          {
+            src: "/projects/blissens/04-agenda-libre.jpg",
+            alt: "Vista Agenda libre de Blissens Flow con datos sintéticos",
+            label: "Agenda libre",
+            caption:
+              "Calendario semanal con cálculo automático de huecos libres y confirmación de citas",
+          },
+          {
+            src: "/projects/blissens/05-campanas.jpg",
+            alt: "Vista Campañas de Blissens Flow con datos sintéticos",
+            label: "Campañas",
+            caption:
+              "Campañas de WhatsApp segmentadas con métricas de envío y respuesta",
+          },
+        ],
         cardSummary:
           "Convierte agendas exportadas en Excel en un panel claro que indica a qué pacientes contactar primero y qué cupos están libres.",
         highlightMetric: "Procesa agendas en un segundo",
@@ -818,12 +860,17 @@ export const esContent: PortfolioContent = {
         result:
           "En cerca de un segundo procesa 885 citas y 255 pacientes de ejemplo, mostrando al instante las prioridades del día.",
         privacyOrAccessNote:
-          "La versión pública usa únicamente datos inventados para cuidar la privacidad clínica. El repositorio del servidor es privado.",
+          "Las capturas y la demo pública usan únicamente datos sintéticos para proteger la privacidad clínica (la demo gratuita en Render puede tardar unos segundos en despertar). El repositorio del servidor permanece privado para resguardar casos de prueba clínicos.",
         links: [
           {
             label: "Abrir demo en vivo",
             href: "https://blissens-flow.vercel.app",
             kind: "demo",
+          },
+          {
+            label: "Ver código frontend en GitHub",
+            href: "https://github.com/emmanuelsegurou/blissens",
+            kind: "repo",
           },
         ],
         lenses: ["general", "backend", "fullstack", "power-platform", "qa"],

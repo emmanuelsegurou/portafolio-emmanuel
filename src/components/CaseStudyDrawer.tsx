@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { ExternalLink, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import type { PortfolioContent, ProjectItem } from "@/data";
 import { trapFocusInContainer } from "@/lib/focusTrap";
 
@@ -19,6 +19,10 @@ export function CaseStudyDrawer({
 }: CaseStudyDrawerProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogPanelRef = useRef<HTMLDivElement>(null);
+  const [selection, setSelection] = useState<{
+    projectId: string;
+    index: number;
+  }>({ projectId: "", index: 0 });
 
   useEffect(() => {
     if (!project) return;
@@ -48,6 +52,25 @@ export function CaseStudyDrawer({
   }, [project, onClose]);
 
   if (!project) return null;
+
+  const gallery =
+    project.gallery && project.gallery.length > 0 ? project.gallery : null;
+  const activeIndex =
+    gallery && selection.projectId === project.id
+      ? Math.min(selection.index, gallery.length - 1)
+      : 0;
+  const activeItem = gallery ? gallery[activeIndex] : null;
+  const displaySrc = activeItem ? activeItem.src : project.imageSrc;
+  const displayAlt = activeItem ? activeItem.alt : project.imageAlt;
+  const displayCaption = activeItem
+    ? `${activeItem.caption} (${activeIndex + 1}/${gallery!.length})`
+    : `${project.imageKindLabel} · ${project.highlightMetric}`;
+
+  const goToSlide = (nextIndex: number) => {
+    if (!gallery) return;
+    const wrapped = (nextIndex + gallery.length) % gallery.length;
+    setSelection({ projectId: project.id, index: wrapped });
+  };
 
   return (
     <div
@@ -97,20 +120,69 @@ export function CaseStudyDrawer({
             <figure className="overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-[var(--surface-canvas)]">
               <div className="relative aspect-[16/9] w-full overflow-hidden">
                 <Image
-                  src={project.imageSrc}
-                  alt={project.imageAlt}
+                  src={displaySrc}
+                  alt={displayAlt}
                   fill
                   sizes="(max-width: 768px) 100vw, 640px"
                   className={`object-cover ${
-                    project.imagePosition === "center"
+                    project.imagePosition === "center" && !activeItem
                       ? "object-center"
                       : "object-top"
                   }`}
                 />
+                {gallery && gallery.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => goToSlide(activeIndex - 1)}
+                      aria-label="Captura anterior"
+                      className="absolute left-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)]/90 text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                    >
+                      <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => goToSlide(activeIndex + 1)}
+                      aria-label="Siguiente captura"
+                      className="absolute right-2.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--surface-elevated)]/90 text-[var(--ink-primary)] transition-colors duration-150 hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]"
+                    >
+                      <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                    </button>
+                  </>
+                )}
               </div>
               <figcaption className="border-t border-[var(--border-hairline)] px-4 py-2 text-sm-step text-[var(--ink-muted)]">
-                {project.imageKindLabel} · {project.highlightMetric}
+                {displayCaption}
               </figcaption>
+              {gallery && gallery.length > 1 && (
+                <div
+                  className="flex flex-wrap gap-2 border-t border-[var(--border-hairline)] bg-[var(--surface-elevated)] px-4 py-3"
+                  role="tablist"
+                  aria-label="Capturas del proyecto"
+                >
+                  {gallery.map((item, idx) => {
+                    const isActive = idx === activeIndex;
+                    return (
+                      <button
+                        key={item.src}
+                        type="button"
+                        role="tab"
+                        aria-selected={isActive}
+                        onClick={() =>
+                          setSelection({ projectId: project.id, index: idx })
+                        }
+                        className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors duration-150 ${
+                          isActive
+                            ? "border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--accent-ink)]"
+                            : "border-[var(--border-strong)] bg-[var(--surface-canvas)] text-[var(--ink-secondary)] hover:border-[var(--accent-primary)] hover:text-[var(--ink-primary)]"
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
             </figure>
 
             <div>
